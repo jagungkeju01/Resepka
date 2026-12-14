@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="Temukan inspirasi resep rumahan yang sederhana, jelas, dan mudah diikuti.">
+  <title>Dapur Rasa — Masak yang terasa dekat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement"><span>CATATAN DARI DAPUR</span> Resep sederhana, hasil yang bikin ingin nambah.</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Dapur Rasa, beranda"><span class="brand-mark">dr.</span><span>DAPUR<span class="brand-light">RASA</span><small>RESEP SEHARI-HARI</small></span></a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a href="#resep">Jelajahi resep</a><a href="#panduan">Panduan masak</a><a href="#favorit">Favorit <span id="fav-count" class="nav-count">0</span></a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <a class="header-cta" href="#resep">Cari inspirasi <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> DARI DAPUR, UNTUK KAMU</div>
+        <h1>Masak enak,<br><em>tanpa banyak drama.</em></h1>
+        <p>Kumpulan ide masakan yang dekat dengan keseharian. Bahan mudah dicari, langkahnya jelas, dan selalu ada alasan untuk makan bersama.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#resep">Temukan resep <span>↓</span></a><a class="text-link" href="#pilihan">Lihat pilihan hari ini <span>↗</span></a></div>
+        <div class="hero-note"><span class="note-dot"></span> Inspirasi rumahan · Diperbarui untuk dapurmu</div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-wrap"><img src="assets/ayam-saus.jpg" alt="Ayam saus manis pedas dengan bawang bombai"></div>
+        <div class="image-stamp"><span>MENU</span><strong>01</strong><span>FAVORIT DAPUR</span></div>
+        <div class="hero-caption"><span>01 / MENU PILIHAN</span><strong>Ayam Saus Gurih</strong><span>Manis · Gurih · Praktis</span></div>
+        <div class="hero-side-label">GOOD FOOD, EVERYDAY</div>
+      </div>
+      <div class="hero-bottom"><span>01 — COOK SOMETHING GOOD</span><span>GULIR UNTUK MENJELAJAH ↓</span></div>
+    </section>
+
+    <section class="quick-stats" aria-label="Ringkasan koleksi">
+      <div><strong>10</strong><span>RESEP PILIHAN</span></div><div><strong>03</strong><span>KATEGORI RASA</span></div><div><strong>∞</strong><span>IDE DI MEJA MAKAN</span></div>
+      <p>Tak harus jadi chef untuk menyajikan sesuatu yang istimewa.</p>
+    </section>
+
+    <section class="recipes-section section-pad" id="resep">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> BUKA BUKU RESEPMU</div><h2>Hari ini masak <em>apa?</em></h2></div>
+        <p>Pilih sesuai suasana hati. Simpan yang kamu suka, lalu buka lagi saat waktunya memasak.</p>
+      </div>
+      <div class="recipe-tools">
+        <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Cari nama resep atau bahan..." aria-label="Cari resep"><kbd>⌕</kbd></label>
+        <div class="filter-list" role="group" aria-label="Filter kategori">
+          <button class="filter active" data-category="Semua">Semua <span>10</span></button>
+          <button class="filter" data-category="Lauk">Lauk</button>
+          <button class="filter" data-category="Makanan utama">Makanan utama</button>
+          <button class="filter" data-category="Camilan">Camilan</button>
+          <button class="filter" data-category="Minuman">Minuman</button>
+        </div>
+        <select id="sort-select" aria-label="Urutkan resep"><option value="featured">Pilihan editor</option><option value="az">Nama A–Z</option><option value="time">Waktu tercepat</option></select>
+      </div>
+      <div class="result-meta"><span id="result-count">10 resep ditemukan</span><span>FOTO RESEP DARI KOLEKSI KAMU</span></div>
+      <div class="recipe-grid" id="recipe-grid"></div>
+      <div class="empty-state" id="empty-state" hidden><span>☻</span><h3>Belum ada resep yang cocok.</h3><p>Coba kata pencarian atau kategori lain.</p><button class="button button-dark" id="reset-search">Reset pencarian</button></div>
+    </section>
+
+    <section class="editor-pick" id="pilihan">
+      <div class="editor-image"><img src="assets/mac-cheese.jpg" alt="Mac and cheese creamy dalam wajan"></div>
+      <div class="editor-copy"><div class="eyebrow"><span class="eyebrow-line"></span> PILIHAN MINGGU INI</div><span class="editor-number">RESEP NO. 02 / COMFORT FOOD</span><h2>Semangkuk hangat,<br><em>mood pun pulih.</em></h2><p>Mac and cheese creamy dengan saus keju lembut. Cocok untuk hari santai, dan bisa dibuat tanpa teknik yang rumit.</p><div class="editor-details"><span>◷ 25 menit</span><span>● Mudah</span><span>↗ 2 porsi</span></div><button class="button button-light" data-open-recipe="mac-cheese">Lihat resep lengkap <span>↗</span></button></div>
+    </section>
+
+    <section class="howto section-pad" id="panduan">
+      <div class="howto-title"><div class="eyebrow"><span class="eyebrow-line"></span> DAPUR LEBIH TENANG</div><h2>Ritual kecil,<br><em>hasil lebih enak.</em></h2><p>Beberapa kebiasaan sederhana bisa bikin proses memasak terasa jauh lebih mudah.</p></div>
+      <div class="tip-list">
+        <article class="tip"><span class="tip-num">01</span><div><h3>Siapkan semuanya dulu</h3><p>Potong dan ukur bahan sebelum kompor dinyalakan. Kamu bisa fokus pada proses, bukan mencari-cari bumbu.</p></div><span class="tip-icon">↗</span></article>
+        <article class="tip"><span class="tip-num">02</span><div><h3>Cicipi sebelum selesai</h3><p>Tambahkan garam, gula, atau asam sedikit demi sedikit. Lidahmu adalah panduan terakhir.</p></div><span class="tip-icon">↗</span></article>
+        <article class="tip"><span class="tip-num">03</span><div><h3>Baca resep sampai akhir</h3><p>Perhatikan waktu marinasi, suhu, dan urutan bahan agar hasilnya lebih konsisten.</p></div><span class="tip-icon">↗</span></article>
+      </div>
+    </section>
+
+    <section class="favorites-section section-pad" id="favorit">
+      <div class="favorites-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> DISIMPAN UNTUK NANTI</div><h2>Resep <em>favoritmu.</em></h2></div><p id="favorites-intro">Tekan ikon hati pada resep untuk menyimpannya di sini.</p></div>
+      <div class="favorite-strip" id="favorite-strip"><div class="favorite-empty">♡ <span>Resep yang kamu simpan akan muncul di sini.</span></div></div>
+    </section>
+
+    <section class="newsletter">
+      <div><span class="newsletter-kicker">SEPOTONG INSPIRASI</span><h2>Ide masak yang sederhana.<br><em>Hari yang lebih berwarna.</em></h2></div>
+      <a href="#resep" class="button button-light">Jelajahi semua resep <span>↗</span></a>
+      <span class="newsletter-decoration">d.r.</span>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark">dr.</span><span>DAPUR<span class="brand-light">RASA</span><small>RESEP SEHARI-HARI</small></span></a><p>Dibuat untuk momen makan yang lebih menyenangkan.</p><div><a href="#resep">Resep</a><a href="#panduan">Panduan</a><a href="#favorit">Favorit</a></div><span class="copyright">© 2026 DAPUR RASA</span></footer>
+
+  <div class="modal-backdrop" id="recipe-modal" hidden>
+    <section class="recipe-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Tutup resep">×</button>
+      <div class="modal-photo"><img id="modal-image" src="" alt=""></div>
+      <div class="modal-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> CATATAN RESEP</div>
+        <div class="modal-category" id="modal-category"></div><h2 id="modal-title"></h2><p id="modal-description" class="modal-description"></p>
+        <div class="modal-meta"><span id="modal-time"></span><span id="modal-difficulty"></span><span id="modal-portions"></span></div>
+        <div class="servings-control"><span>Atur porsi</span><button id="serving-minus" aria-label="Kurangi porsi">−</button><strong id="serving-count">2</strong><button id="serving-plus" aria-label="Tambah porsi">+</button><button id="modal-favorite" class="modal-heart">♡ Simpan</button></div>
+        <div class="modal-columns"><div><h3>Bahan-bahan <span id="ingredient-count"></span></h3><div id="modal-ingredients" class="ingredient-list"></div></div><div><h3>Langkah memasak</h3><ol id="modal-steps" class="step-list"></ol></div></div>
+        <div class="modal-footer"><button class="button button-dark" id="print-recipe">Cetak resep ↗</button><button class="button button-outline" id="copy-ingredients">Salin daftar bahan</button><span id="copy-feedback" role="status"></span></div>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
